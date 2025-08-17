@@ -7,7 +7,6 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -19,15 +18,14 @@ public class PdfService {
     @Autowired
     private PDFTextStripper pdfTextStripper;
 
-    public PolicyDetails parsePdf(MultipartFile file) throws Exception {
+    public PolicyDetails parsePdf(byte[] fileContent) throws Exception {
         PolicyDetails policyDetails = null;
         try {
-            PDDocument pdDocument = Loader.loadPDF(file.getBytes());
+            PDDocument pdDocument = Loader.loadPDF(fileContent);
             if(pdDocument != null && pdDocument.isEncrypted()) {
                 throw new Exception("PDF document is encrypted");
             }
             String pdfText = pdfTextStripper.getText(pdDocument);
-//            log.info(pdfText);
             String referenceNumberText = matchPattern("Reference # [A-Z0-9]*", pdfText);
             String referenceNumber = extractByDelimeter(referenceNumberText, "#");
             String policyNumberText = matchPattern("Policy # [A-Z0-9]*", pdfText);

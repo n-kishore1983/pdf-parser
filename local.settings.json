@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "java",
+    "JAVA_HOME": "/Library/Java/JavaVirtualMachines/jdk-23.jdk/Contents/Home",
+    "MAIN_CLASS": "com.pdfparser.PdfParserApplication"
+  }
+}

@@ -22,8 +22,7 @@ public class PdfController {
             return ResponseEntity.badRequest().body("File is empty");
         }
         try {
-            String fileName = file.getOriginalFilename();
-            PolicyDetails policyDetails = pdfService.parsePdf(file);
+            PolicyDetails policyDetails = pdfService.parsePdf(file.getBytes());
             return ResponseEntity.ok().body(policyDetails);
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Failed to upload file: "+e.getMessage());
